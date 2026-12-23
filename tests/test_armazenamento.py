@@ -1,0 +1,34 @@
+import pytest
+
+from armazenamento import carregar_despesas, salvar_despesas
+
+
+def test_arquivo_inexistente_devolve_lista_vazia():
+    resultado = carregar_despesas('arquivo_inexistente.json')
+    assert resultado == []
+    
+
+def test_salvar_e_carregar_devolve_as_mesmas_despesas(tmp_path):
+    
+    arquivo_teste = tmp_path / "despesas_teste.json"
+    despesas = [
+        {
+            "id": 1,
+            "date": "2026-12-23", 
+            "description": "Almoço",
+            "amount": 2000
+        }
+    ]
+    salvar_despesas(despesas, arquivo_teste)
+    resultado = carregar_despesas(arquivo_teste)
+    assert resultado == despesas
+
+
+def test_arquivo_corrompido_encerra_com_codigo_1(tmp_path):
+    arquivo_teste = tmp_path / "despesas_corrompido.json"
+    arquivo_teste.write_text("{corrompido: true", encoding='utf-8')  # JSON inválido
+    
+    with pytest.raises(SystemExit) as e:
+        carregar_despesas(arquivo_teste)
+        
+    assert e.value.code == 1
