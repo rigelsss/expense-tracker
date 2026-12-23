@@ -3,6 +3,17 @@ import pytest
 from armazenamento import carregar_despesas, salvar_despesas
 
 
+def test_json_que_nao_e_lista_encerra_com_codigo_1(tmp_path):
+    arquivo_teste = tmp_path / "despesas_nao_lista.json"
+    despesas_nao_lista = {"id": 1}
+    salvar_despesas(despesas_nao_lista, arquivo_teste)
+
+    with pytest.raises(SystemExit) as e:
+        carregar_despesas(arquivo_teste)
+
+    assert e.value.code == 1
+        
+    
 def test_arquivo_inexistente_devolve_lista_vazia():
     resultado = carregar_despesas('arquivo_inexistente.json')
     assert resultado == []

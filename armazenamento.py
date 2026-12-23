@@ -6,14 +6,20 @@ ARQUIVO = 'despesas.json'
 
 def carregar_despesas(arquivo=ARQUIVO):
     try:
-        with open(arquivo, 'r', encoding='utf-8') as f:
-            return json.load(f)
+        with open(arquivo, 'r', encoding='utf-8') as despesas_file:
+            despesas = json.load(despesas_file)
     except FileNotFoundError:
         return []
     except JSONDecodeError:    
         print(f"Erro: {arquivo} está corrompido.")
         sys.exit(1)
-        
+    
+    if not isinstance(despesas, list):
+        print(f"Erro: {arquivo} está com formato inválido.")
+        sys.exit(1)
+    
+    
+    return despesas 
 
 
 def salvar_despesas(despesas, arquivo=ARQUIVO):
