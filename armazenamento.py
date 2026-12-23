@@ -3,6 +3,8 @@ from json.decoder import JSONDecodeError
 import sys
 
 ARQUIVO = 'despesas.json'
+CAMPOS_OBRIGATORIOS = ['id', 'date', 'description', 'amount']
+
 
 def carregar_despesas(arquivo=ARQUIVO):
     try:
@@ -17,8 +19,13 @@ def carregar_despesas(arquivo=ARQUIVO):
     if not isinstance(despesas, list):
         print(f"Erro: {arquivo} está com formato inválido.")
         sys.exit(1)
-    
-    
+        
+    for despesa in despesas:
+        for campo in CAMPOS_OBRIGATORIOS:
+            if campo not in despesa:
+                print(f"Erro: {arquivo} está com formato inválido.")
+                sys.exit(1)
+                
     return despesas 
 
 
