@@ -1,5 +1,9 @@
 from operacoes import reais_para_centavos, proximo_id
+from armazenamento import carregar_despesas
+from operacoes import adicionar
+from datetime import date
 
+hoje = date.today().isoformat()
 
 def test_reais_para_centavos():
     assert reais_para_centavos(20) == 2000
@@ -16,5 +20,20 @@ def test_proximo_id_usa_o_maior_id():
         {"id": 5},
         {"id": 3}
     ]
-    print(proximo_id(despesas))
     assert proximo_id(despesas) == 6
+    
+
+def test_adicionar_salva_a_despesa(tmp_path):
+    arquivo_teste = tmp_path / "despesas.json"
+    assert 1 == adicionar("Almoço", 20, arquivo=arquivo_teste)
+    assert 2 == adicionar("Jantar", 10.50, arquivo=arquivo_teste)
+
+    despesas_salvas = carregar_despesas(arquivo=arquivo_teste)
+    
+    assert despesas_salvas[1]['id'] == 2
+    assert despesas_salvas[1]['description'] == "Jantar"
+    assert despesas_salvas[1]['amount'] == 1050
+    assert despesas_salvas[1]['date'] == hoje
+    assert len(despesas_salvas) == 2
+    
+    

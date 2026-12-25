@@ -1,3 +1,7 @@
+from armazenamento import ARQUIVO, carregar_despesas, salvar_despesas
+from datetime import date
+
+
 def reais_para_centavos(valor: float) -> int:
     return round(valor * 100)
 
@@ -8,3 +12,20 @@ def proximo_id(despesas: list) -> int:
     
     max_id = max(despesa['id'] for despesa in despesas)
     return max_id + 1
+
+
+def adicionar(descricao: str, valor: float, arquivo=ARQUIVO) -> int:
+
+    despesas = carregar_despesas(arquivo)
+    
+    despesa = {
+        "id": proximo_id(despesas),
+        "date": date.today().isoformat(),
+        "description": descricao,
+        "amount": reais_para_centavos(valor)
+    }
+    
+    despesas.append(despesa)
+    salvar_despesas(despesas, arquivo)
+    
+    return despesa['id']
