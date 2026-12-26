@@ -3,7 +3,7 @@ from armazenamento import carregar_despesas
 from operacoes import adicionar, buscar_despesa, remover, atualizar
 from datetime import date
 import pytest
-from operacoes import centavos_para_reais, formatar_data, formatar_linha, montar_tabela, calcular_total
+from operacoes import centavos_para_reais, formatar_data, formatar_linha, montar_tabela, calcular_total, filtrar_por_mes
 
 hoje = date.today().isoformat()
 
@@ -235,3 +235,24 @@ def test_calcular_total_lista_vazia():
     
     total = calcular_total(despesas)
     assert total == 0
+    
+
+def test_filtrar_por_mes():
+    despesas = [
+        {
+            "id": 1,
+            "date": "2026-12-22"
+        },
+        {
+            "id": 2,
+            "date": "2026-11-10"
+        },
+        {
+            "id": 3,
+            "date": "2025-12-05"
+        }
+    ]
+    
+    despesas_por_mes = filtrar_por_mes(despesas, 12, 2026)
+    assert len(despesas_por_mes) == 1
+    assert despesas_por_mes[0]['id'] == 1

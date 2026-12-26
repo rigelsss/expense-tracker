@@ -122,3 +122,16 @@ def calcular_total(despesas: list) -> int:
         total += despesa['amount']
     
     return total
+
+
+def filtrar_por_mes(despesas: list, mes: int, ano: int) -> list:
+    despesas_filtradas = []
+    
+    for despesa in despesas:
+        data = despesa['date']
+        ano_despesa, mes_despesa, _ = map(int, data.split('-'))
+        
+        if ano_despesa == ano and mes_despesa == mes:
+            despesas_filtradas.append(despesa)
+    
+    return despesas_filtradas
