@@ -1,6 +1,6 @@
 from operacoes import reais_para_centavos, proximo_id
 from armazenamento import carregar_despesas
-from operacoes import adicionar, buscar_despesa
+from operacoes import adicionar, buscar_despesa, remover
 from datetime import date
 import pytest
 from operacoes import centavos_para_reais, formatar_data, formatar_linha, montar_tabela
@@ -160,3 +160,15 @@ def test_buscar_despesa_inexistente_encerra_com_codigo_1():
     with pytest.raises(SystemExit) as e:
         despesa_inexistente_id = buscar_despesa(despesas, 7)
     assert e.value.code == 1
+    
+    
+def test_remover_apaga_a_despesa(tmp_path):
+    arquivo_teste = tmp_path / "despesas.json"
+    
+    adicionar("Almoço", 20, arquivo=arquivo_teste)
+    adicionar("Jantar", 10.50, arquivo=arquivo_teste)
+    remover(1, arquivo=arquivo_teste)
+    
+    despesas_salvas = carregar_despesas(arquivo=arquivo_teste)
+    assert len(despesas_salvas) == 1
+    assert despesas_salvas[0]['id'] == 2

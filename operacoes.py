@@ -77,3 +77,11 @@ def adicionar(descricao: str, valor: float, arquivo=ARQUIVO) -> int:
     salvar_despesas(despesas, arquivo)
     
     return despesa['id']
+
+
+def remover(id_despesa: int, arquivo=ARQUIVO):
+    despesas = carregar_despesas(arquivo)
+    
+    despesa = buscar_despesa(despesas, id_despesa)
+    despesas.remove(despesa)
+    salvar_despesas(despesas, arquivo)
