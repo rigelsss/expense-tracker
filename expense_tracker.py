@@ -20,6 +20,10 @@ def main():
         
     if args.comando == 'list':
         despesas = carregar_despesas()
+        if not despesas:
+            print("Nenhuma despesa cadastrada.")
+            return 
+        
         tabela = montar_tabela(despesas)
         for linha in tabela:
             print(linha)
