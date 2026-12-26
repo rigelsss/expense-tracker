@@ -1,5 +1,5 @@
 import argparse
-from operacoes import adicionar, remover
+from operacoes import adicionar, remover, atualizar
 from armazenamento import carregar_despesas
 from operacoes import montar_tabela
 
@@ -10,10 +10,16 @@ def main():
     add = subcomandos.add_parser('add')
     show_list = subcomandos.add_parser('list')
     delete = subcomandos.add_parser('delete')
+    update = subcomandos.add_parser('update')
     
     add.add_argument('--description', required=True)
     add.add_argument('--amount', required=True, type=float)
+    
     delete.add_argument('--id', required=True, type=int)
+    
+    update.add_argument('--id', required=True, type=int)
+    update.add_argument('--description', required=False, type=str)
+    update.add_argument('--amount', required=False, type=float)
     
     args = parser.parse_args()
     
@@ -34,6 +40,12 @@ def main():
     if args.comando == 'delete':
         remover(args.id)
         print(f"Despesa removida com sucesso (ID: {args.id})")
+        
+    
+    if args.comando == 'update':
+        atualizar(args.id, descricao=args.description, valor=args.amount)
+        print(f"Despesa atualizada com sucesso (ID: {args.id})")
+        
     
     
 if __name__ == "__main__":
