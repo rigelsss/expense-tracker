@@ -3,7 +3,7 @@ from armazenamento import carregar_despesas
 from operacoes import adicionar
 from datetime import date
 import pytest
-from operacoes import centavos_para_reais
+from operacoes import centavos_para_reais, formatar_data
 
 hoje = date.today().isoformat()
 
@@ -75,3 +75,10 @@ def test_centavos_para_reais():
     assert centavos_para_reais(2000) == "R$ 20,00"
     assert centavos_para_reais(1050) == "R$ 10,50"
     assert centavos_para_reais(5) == "R$ 0,05"
+    
+
+def test_formatar_data():
+    data_1_formatada = formatar_data("2026-12-26")
+    data_2_formatada = formatar_data("2026-01-05")
+    assert data_1_formatada == "26/12/2026"
+    assert data_2_formatada == "05/01/2026"

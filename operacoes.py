@@ -13,6 +13,11 @@ def centavos_para_reais(valor: int) -> str:
     return f"R$ {reais},{centavos:02d}"
 
 
+def formatar_data(data: str) -> str:
+    ano, mes, dia = data.split('-')
+    return f"{dia}/{mes}/{ano}"
+
+
 def proximo_id(despesas: list) -> int:
     if not despesas:
         return 1
