@@ -256,3 +256,13 @@ def test_filtrar_por_mes():
     despesas_por_mes = filtrar_por_mes(despesas, 12, 2026)
     assert len(despesas_por_mes) == 1
     assert despesas_por_mes[0]['id'] == 1
+    
+    
+def test_atualizar_valor_menor_que_um_centavo_encerra_com_codigo_1(tmp_path):
+    arquivo_teste = tmp_path / "despesas.json"
+    
+    adicionar("Almoço", 20, arquivo=arquivo_teste)
+    
+    with pytest.raises(SystemExit) as e:
+        atualizar(1, valor=0.001, arquivo=arquivo_teste)
+    assert e.value.code == 1

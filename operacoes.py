@@ -54,7 +54,8 @@ def buscar_despesa(despesas: list, id_despesa: int) -> dict:
     
 
 def validar_valor(valor: float) -> None:
-    if valor <= 0:
+    centavos = reais_para_centavos(valor)
+    if centavos <= 0:
         print("Erro: o valor precisa ser maior que zero.")
         sys.exit(1)
         
