@@ -114,4 +114,11 @@ def atualizar(id_despesa: int, descricao=None, valor=None, arquivo=ARQUIVO) -> N
 
     salvar_despesas(despesas, arquivo)
         
-        
+
+def calcular_total(despesas: list) -> int:
+    total = 0
+    
+    for despesa in despesas:
+        total += despesa['amount']
+    
+    return total

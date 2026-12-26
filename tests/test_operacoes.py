@@ -3,7 +3,7 @@ from armazenamento import carregar_despesas
 from operacoes import adicionar, buscar_despesa, remover, atualizar
 from datetime import date
 import pytest
-from operacoes import centavos_para_reais, formatar_data, formatar_linha, montar_tabela
+from operacoes import centavos_para_reais, formatar_data, formatar_linha, montar_tabela, calcular_total
 
 hoje = date.today().isoformat()
 
@@ -214,3 +214,24 @@ def test_atualizar_descricao_vazia_encerra_com_codigo_1(tmp_path):
     with pytest.raises(SystemExit) as e:
         atualizar(1, descricao="     ", arquivo=arquivo_teste)
     assert e.value.code == 1
+    
+    
+def test_calcular_total_soma_os_valores():
+    despesas = [
+        {
+            "amount": 2000
+        },
+        {
+            "amount": 1050
+        }
+    ]
+    
+    total = calcular_total(despesas)
+    assert total == 3050
+    
+    
+def test_calcular_total_lista_vazia():
+    despesas = []
+    
+    total = calcular_total(despesas)
+    assert total == 0
