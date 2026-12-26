@@ -1,5 +1,5 @@
 import argparse
-
+from operacoes import adicionar
 
 def main():
     parser = argparse.ArgumentParser()
@@ -11,8 +11,9 @@ def main():
     
     args = parser.parse_args()
     
-    print(f"{args.comando} {args.description} {args.amount}")
-
+    if args.comando == 'add':
+        id_despesa = adicionar(args.description, args.amount)
+        print(f"Despesa adicionada com sucesso (ID: {id_despesa})")
 
 if __name__ == "__main__":
     main()
