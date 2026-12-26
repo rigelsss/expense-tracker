@@ -18,6 +18,15 @@ def formatar_data(data: str) -> str:
     return f"{dia}/{mes}/{ano}"
 
 
+def formatar_linha(despesa: dict) -> str:
+    id_despesa = despesa['id']
+    data_formatada = formatar_data(despesa['date'])
+    descricao = despesa['description']
+    valor_formatado = centavos_para_reais(despesa['amount'])
+    
+    return f"{id_despesa:<5}{data_formatada:<13}{descricao:<20}{valor_formatado:>13}"
+
+
 def proximo_id(despesas: list) -> int:
     if not despesas:
         return 1

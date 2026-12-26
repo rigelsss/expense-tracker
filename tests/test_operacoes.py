@@ -3,7 +3,7 @@ from armazenamento import carregar_despesas
 from operacoes import adicionar
 from datetime import date
 import pytest
-from operacoes import centavos_para_reais, formatar_data
+from operacoes import centavos_para_reais, formatar_data, formatar_linha
 
 hoje = date.today().isoformat()
 
@@ -82,3 +82,15 @@ def test_formatar_data():
     data_2_formatada = formatar_data("2026-01-05")
     assert data_1_formatada == "26/12/2026"
     assert data_2_formatada == "05/01/2026"
+    
+    
+def test_formatar_linha():
+    
+    despesa = {
+        "id": 1,
+        "date": "2026-12-22",
+        "description": "Almoço",
+        "amount": 2000
+    }
+    
+    assert formatar_linha(despesa) == "1    22/12/2026   Almoço                   R$ 20,00"
