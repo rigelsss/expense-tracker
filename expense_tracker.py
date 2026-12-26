@@ -1,7 +1,7 @@
 import argparse
 from operacoes import adicionar, remover, atualizar
 from armazenamento import carregar_despesas
-from operacoes import montar_tabela
+from operacoes import montar_tabela, calcular_total, centavos_para_reais
 import sys
 
 def main():
@@ -12,6 +12,7 @@ def main():
     show_list = subcomandos.add_parser('list')
     delete = subcomandos.add_parser('delete')
     update = subcomandos.add_parser('update')
+    summary = subcomandos.add_parser('summary')
     
     add.add_argument('--description', required=True)
     add.add_argument('--amount', required=True, type=float)
@@ -51,6 +52,11 @@ def main():
         atualizar(args.id, descricao=args.description, valor=args.amount)
         print(f"Despesa atualizada com sucesso (ID: {args.id})")
         
+        
+    if args.comando == 'summary':
+        despesas = carregar_despesas()
+        total = centavos_para_reais(calcular_total(despesas))
+        print(f"Total de despesas: {total}")
     
     
 if __name__ == "__main__":
