@@ -27,6 +27,15 @@ def formatar_linha(despesa: dict) -> str:
     return f"{id_despesa:<5}{data_formatada:<13}{descricao:<20}{valor_formatado:>13}"
 
 
+def montar_tabela(despesas: list) -> list:
+    tabela = ["ID   Data         Descrição                   Valor"]
+    
+    for despesa in despesas:
+        linha = formatar_linha(despesa)
+        tabela.append(linha)
+    
+    return tabela
+
 def proximo_id(despesas: list) -> int:
     if not despesas:
         return 1
