@@ -1,5 +1,6 @@
 from armazenamento import ARQUIVO, carregar_despesas, salvar_despesas
 from datetime import date
+import sys
 
 
 def reais_para_centavos(valor: float) -> int:
@@ -15,6 +16,10 @@ def proximo_id(despesas: list) -> int:
 
 
 def adicionar(descricao: str, valor: float, arquivo=ARQUIVO) -> int:
+
+    if valor <= 0:
+        print("Erro: o valor precisa ser maior que zero.")
+        sys.exit(1)
 
     despesas = carregar_despesas(arquivo)
     

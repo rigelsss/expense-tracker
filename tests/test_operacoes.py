@@ -2,6 +2,7 @@ from operacoes import reais_para_centavos, proximo_id
 from armazenamento import carregar_despesas
 from operacoes import adicionar
 from datetime import date
+import pytest
 
 hoje = date.today().isoformat()
 
@@ -36,4 +37,18 @@ def test_adicionar_salva_a_despesa(tmp_path):
     assert despesas_salvas[1]['date'] == hoje
     assert len(despesas_salvas) == 2
     
+
+def test_adicionar_valor_zero_encerra_com_codigo_1(tmp_path):
+    arquivo_teste = tmp_path / "despesas.json"
     
+    with pytest.raises(SystemExit) as e:
+        adicionar("Almoço", 0, arquivo=arquivo_teste)
+    assert e.value.code == 1
+    
+    
+def test_adicionar_valor_negativo_encerra_com_codigo_1(tmp_path):
+    arquivo_teste = tmp_path / "despesas.json"
+    
+    with pytest.raises(SystemExit) as e:
+        adicionar("Almoço", -5, arquivo=arquivo_teste)
+    assert e.value.code == 1
