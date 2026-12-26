@@ -67,6 +67,10 @@ def main():
             print(f"Total de despesas: {total}")
             return
         
+        if args.month not in MESES:
+            print("Erro: o mês precisa estar entre 1 e 12.")
+            sys.exit(1)
+        
         despesas_filtradas = filtrar_por_mes(despesas, args.month, date.today().year)
         total = centavos_para_reais(calcular_total(despesas_filtradas))
         print(f"Total de despesas de {MESES[args.month]}: {total}")
