@@ -53,11 +53,15 @@ def buscar_despesa(despesas: list, id_despesa: int) -> dict:
     sys.exit(1)
     
 
-def adicionar(descricao: str, valor: float, arquivo=ARQUIVO) -> int:
-
+def validar_valor(valor: float) -> None:
     if valor <= 0:
         print("Erro: o valor precisa ser maior que zero.")
         sys.exit(1)
+    
+
+def adicionar(descricao: str, valor: float, arquivo=ARQUIVO) -> int:
+
+    validar_valor(valor)
         
     descricao = descricao.strip()
     if not descricao:
@@ -90,14 +94,19 @@ def remover(id_despesa: int, arquivo=ARQUIVO):
 def atualizar(id_despesa: int, descricao=None, valor=None, arquivo=ARQUIVO) -> None:
     despesas = carregar_despesas(arquivo)
     despesa = buscar_despesa(despesas, id_despesa)
-    
+        
     if descricao is not None:
-        despesa['description'] = descricao.strip()
+        descricao = descricao.strip()
+        
+        if descricao == "":
+            print("Erro: a descrição não pode ficar vazia.")
+            sys.exit(1)
+        
+        despesa['description'] = descricao
+
     
     if valor is not None:
-        if valor <= 0:
-            print("Erro: o valor precisa ser maior que zero.")
-            sys.exit(1)
+        validar_valor(valor)
         
         despesa['amount'] = reais_para_centavos(valor)
 

@@ -194,3 +194,23 @@ def test_atualizar_so_a_descricao_mantem_o_valor(tmp_path):
     despesas_salvas = carregar_despesas(arquivo=arquivo_teste)
     assert despesas_salvas[0]['description'] == "Mercado"
     assert despesas_salvas[0]['amount'] == 2000
+    
+    
+def test_atualizar_valor_zero_encerra_com_codigo_1(tmp_path):
+    arquivo_teste = tmp_path / "despesas.json"
+    
+    adicionar("Almoço", 20, arquivo=arquivo_teste)
+    
+    with pytest.raises(SystemExit) as e:
+        atualizar(1, valor=0, arquivo=arquivo_teste)
+    assert e.value.code == 1
+    
+    
+def test_atualizar_descricao_vazia_encerra_com_codigo_1(tmp_path):
+    arquivo_teste = tmp_path / "despesas.json"
+    
+    adicionar("Almoço", 20, arquivo=arquivo_teste)
+       
+    with pytest.raises(SystemExit) as e:
+        atualizar(1, descricao="     ", arquivo=arquivo_teste)
+    assert e.value.code == 1
