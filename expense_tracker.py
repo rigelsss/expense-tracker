@@ -2,6 +2,7 @@ import argparse
 from operacoes import adicionar, remover, atualizar
 from armazenamento import carregar_despesas
 from operacoes import montar_tabela
+import sys
 
 def main():
     parser = argparse.ArgumentParser()
@@ -43,6 +44,10 @@ def main():
         
     
     if args.comando == 'update':
+        if args.description is None and args.amount is None:
+            print("Erro: informe --description ou --amount.")
+            sys.exit(1)
+            
         atualizar(args.id, descricao=args.description, valor=args.amount)
         print(f"Despesa atualizada com sucesso (ID: {args.id})")
         
