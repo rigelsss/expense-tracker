@@ -57,16 +57,22 @@ def validar_valor(valor: float) -> None:
     if valor <= 0:
         print("Erro: o valor precisa ser maior que zero.")
         sys.exit(1)
+        
+
+def validar_descricao(descricao: str) -> str:
+    descricao = descricao.strip()
     
+    if not descricao:
+        print("Erro: a descrição não pode ficar vazia.")
+        sys.exit(1)
+    
+    return descricao
 
 def adicionar(descricao: str, valor: float, arquivo=ARQUIVO) -> int:
 
     validar_valor(valor)
         
-    descricao = descricao.strip()
-    if not descricao:
-        print("Erro: a descrição não pode ficar vazia.")
-        sys.exit(1)
+    descricao = validar_descricao(descricao)
 
     despesas = carregar_despesas(arquivo)
     
@@ -96,11 +102,7 @@ def atualizar(id_despesa: int, descricao=None, valor=None, arquivo=ARQUIVO) -> N
     despesa = buscar_despesa(despesas, id_despesa)
         
     if descricao is not None:
-        descricao = descricao.strip()
-        
-        if descricao == "":
-            print("Erro: a descrição não pode ficar vazia.")
-            sys.exit(1)
+        descricao = validar_descricao(descricao)
         
         despesa['description'] = descricao
 
