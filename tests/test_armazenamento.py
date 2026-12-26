@@ -58,3 +58,15 @@ def test_arquivo_corrompido_encerra_com_codigo_1(tmp_path):
         carregar_despesas(arquivo_teste)
         
     assert e.value.code == 1
+    
+    
+def test_item_que_nao_e_dicionario_encerra_com_codigo_1(tmp_path):
+    arquivo_teste = tmp_path / "despesas_item_invalido.json"
+    despesas_invalidas = [5]
+    
+    salvar_despesas(despesas_invalidas, arquivo_teste)
+    
+    with pytest.raises(SystemExit) as e:
+        carregar_despesas(arquivo_teste)
+    
+    assert e.value.code == 1

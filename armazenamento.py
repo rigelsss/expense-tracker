@@ -21,6 +21,10 @@ def carregar_despesas(arquivo=ARQUIVO):
         sys.exit(1)
         
     for despesa in despesas:
+        if not isinstance(despesa, dict):
+            print(f"Erro: {arquivo} está com formato inválido.")
+            sys.exit(1)
+
         for campo in CAMPOS_OBRIGATORIOS:
             if campo not in despesa:
                 print(f"Erro: {arquivo} está com formato inválido.")
