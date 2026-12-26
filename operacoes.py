@@ -85,3 +85,22 @@ def remover(id_despesa: int, arquivo=ARQUIVO):
     despesa = buscar_despesa(despesas, id_despesa)
     despesas.remove(despesa)
     salvar_despesas(despesas, arquivo)
+    
+
+def atualizar(id_despesa: int, descricao=None, valor=None, arquivo=ARQUIVO) -> None:
+    despesas = carregar_despesas(arquivo)
+    despesa = buscar_despesa(despesas, id_despesa)
+    
+    if descricao is not None:
+        despesa['description'] = descricao.strip()
+    
+    if valor is not None:
+        if valor <= 0:
+            print("Erro: o valor precisa ser maior que zero.")
+            sys.exit(1)
+        
+        despesa['amount'] = reais_para_centavos(valor)
+
+    salvar_despesas(despesas, arquivo)
+        
+        

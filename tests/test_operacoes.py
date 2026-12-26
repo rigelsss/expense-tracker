@@ -1,6 +1,6 @@
 from operacoes import reais_para_centavos, proximo_id
 from armazenamento import carregar_despesas
-from operacoes import adicionar, buscar_despesa, remover
+from operacoes import adicionar, buscar_despesa, remover, atualizar
 from datetime import date
 import pytest
 from operacoes import centavos_para_reais, formatar_data, formatar_linha, montar_tabela
@@ -172,3 +172,25 @@ def test_remover_apaga_a_despesa(tmp_path):
     despesas_salvas = carregar_despesas(arquivo=arquivo_teste)
     assert len(despesas_salvas) == 1
     assert despesas_salvas[0]['id'] == 2
+    
+    
+def test_atualizar_so_o_valor_mantem_a_descricao(tmp_path):
+    arquivo_teste = tmp_path / "despesas.json"
+    
+    adicionar("Almoço", 20, arquivo=arquivo_teste)
+    atualizar(1, valor=25, arquivo=arquivo_teste)
+    
+    despesas_salvas = carregar_despesas(arquivo=arquivo_teste)
+    assert despesas_salvas[0]['description'] == "Almoço"
+    assert despesas_salvas[0]['amount'] == 2500
+    
+    
+def test_atualizar_so_a_descricao_mantem_o_valor(tmp_path):
+    arquivo_teste = tmp_path / "despesas.json"
+    
+    adicionar("Almoço", 20, arquivo=arquivo_teste)
+    atualizar(1, descricao="Mercado", arquivo=arquivo_teste)
+    
+    despesas_salvas = carregar_despesas(arquivo=arquivo_teste)
+    assert despesas_salvas[0]['description'] == "Mercado"
+    assert despesas_salvas[0]['amount'] == 2000
