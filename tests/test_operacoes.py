@@ -52,3 +52,19 @@ def test_adicionar_valor_negativo_encerra_com_codigo_1(tmp_path):
     with pytest.raises(SystemExit) as e:
         adicionar("Almoço", -5, arquivo=arquivo_teste)
     assert e.value.code == 1
+    
+
+def test_adicionar_descricao_vazia_encerra_com_codigo_1(tmp_path):
+    arquivo_teste = tmp_path / "despesas.json"
+    
+    with pytest.raises(SystemExit) as e:
+        adicionar("", 20, arquivo=arquivo_teste)
+    assert e.value.code == 1
+    
+
+def test_adicionar_descricao_so_com_espacos_encerra_com_codigo_1(tmp_path):
+    arquivo_teste = tmp_path / "despesas.json"
+    
+    with pytest.raises(SystemExit) as e:
+        adicionar("   ", 20, arquivo=arquivo_teste)
+    assert e.value.code == 1

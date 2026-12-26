@@ -20,6 +20,11 @@ def adicionar(descricao: str, valor: float, arquivo=ARQUIVO) -> int:
     if valor <= 0:
         print("Erro: o valor precisa ser maior que zero.")
         sys.exit(1)
+        
+    descricao = descricao.strip()
+    if not descricao:
+        print("Erro: a descrição não pode ficar vazia.")
+        sys.exit(1)
 
     despesas = carregar_despesas(arquivo)
     
