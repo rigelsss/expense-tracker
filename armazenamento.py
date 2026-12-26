@@ -30,8 +30,7 @@ def carregar_despesas(arquivo=ARQUIVO):
 
         for campo in CAMPOS_OBRIGATORIOS:
             if campo not in despesa:
-                print(f"Erro: {arquivo} está com formato inválido.")
-                sys.exit(1)
+                encerrar_formato_invalido(arquivo)
                 
     return despesas 
 
