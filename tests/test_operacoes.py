@@ -3,6 +3,7 @@ from armazenamento import carregar_despesas
 from operacoes import adicionar
 from datetime import date
 import pytest
+from operacoes import centavos_para_reais
 
 hoje = date.today().isoformat()
 
@@ -68,3 +69,9 @@ def test_adicionar_descricao_so_com_espacos_encerra_com_codigo_1(tmp_path):
     with pytest.raises(SystemExit) as e:
         adicionar("   ", 20, arquivo=arquivo_teste)
     assert e.value.code == 1
+    
+    
+def test_centavos_para_reais():
+    assert centavos_para_reais(2000) == "R$ 20,00"
+    assert centavos_para_reais(1050) == "R$ 10,50"
+    assert centavos_para_reais(5) == "R$ 0,05"

@@ -7,6 +7,12 @@ def reais_para_centavos(valor: float) -> int:
     return round(valor * 100)
 
 
+def centavos_para_reais(valor: int) -> str:
+    reais = valor // 100
+    centavos = valor % 100
+    return f"R$ {reais},{centavos:02d}"
+
+
 def proximo_id(despesas: list) -> int:
     if not despesas:
         return 1
