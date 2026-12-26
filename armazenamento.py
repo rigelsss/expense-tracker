@@ -6,6 +6,11 @@ ARQUIVO = 'despesas.json'
 CAMPOS_OBRIGATORIOS = ['id', 'date', 'description', 'amount']
 
 
+def encerrar_formato_invalido(arquivo) -> None:
+    print(f"Erro: {arquivo} está com formato inválido.")
+    sys.exit(1)
+
+
 def carregar_despesas(arquivo=ARQUIVO):
     try:
         with open(arquivo, 'r', encoding='utf-8') as despesas_file:
@@ -17,13 +22,11 @@ def carregar_despesas(arquivo=ARQUIVO):
         sys.exit(1)
     
     if not isinstance(despesas, list):
-        print(f"Erro: {arquivo} está com formato inválido.")
-        sys.exit(1)
+        encerrar_formato_invalido(arquivo)
         
     for despesa in despesas:
         if not isinstance(despesa, dict):
-            print(f"Erro: {arquivo} está com formato inválido.")
-            sys.exit(1)
+            encerrar_formato_invalido(arquivo)
 
         for campo in CAMPOS_OBRIGATORIOS:
             if campo not in despesa:
