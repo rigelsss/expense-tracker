@@ -1,8 +1,12 @@
 import argparse
 from operacoes import adicionar, remover, atualizar
 from armazenamento import carregar_despesas
-from operacoes import montar_tabela, calcular_total, centavos_para_reais
+from operacoes import montar_tabela, calcular_total, centavos_para_reais, filtrar_por_mes
 import sys
+from datetime import date
+
+MESES = {1: "janeiro", 2: "fevereiro", 3: "março", 4: "abril", 5: "maio", 6: "junho",
+         7: "julho", 8: "agosto", 9: "setembro", 10: "outubro", 11: "novembro", 12: "dezembro"}
 
 def main():
     parser = argparse.ArgumentParser()
@@ -22,6 +26,8 @@ def main():
     update.add_argument('--id', required=True, type=int)
     update.add_argument('--description', required=False, type=str)
     update.add_argument('--amount', required=False, type=float)
+    
+    summary.add_argument('--month', required=False, type=int)
     
     args = parser.parse_args()
     
@@ -55,9 +61,16 @@ def main():
         
     if args.comando == 'summary':
         despesas = carregar_despesas()
-        total = centavos_para_reais(calcular_total(despesas))
-        print(f"Total de despesas: {total}")
-    
+        
+        if args.month is None:
+            total = centavos_para_reais(calcular_total(despesas))
+            print(f"Total de despesas: {total}")
+            return
+        
+        despesas_filtradas = filtrar_por_mes(despesas, args.month, date.today().year)
+        total = centavos_para_reais(calcular_total(despesas_filtradas))
+        print(f"Total de despesas de {MESES[args.month]}: {total}")
+        
     
 if __name__ == "__main__":
     main()
