@@ -1,6 +1,6 @@
 from operacoes import reais_para_centavos, proximo_id
 from armazenamento import carregar_despesas
-from operacoes import adicionar
+from operacoes import adicionar, buscar_despesa
 from datetime import date
 import pytest
 from operacoes import centavos_para_reais, formatar_data, formatar_linha, montar_tabela
@@ -118,3 +118,45 @@ def test_montar_tabela():
     assert tabela[0] == "ID   Data         Descrição                   Valor"
     assert tabela[1] == "1    22/12/2026   Almoço                   R$ 20,00"
     assert tabela[2] == "2    23/12/2026   Jantar                   R$ 10,50"
+    
+    
+
+def test_buscar_despesa_devolve_a_despesa_do_id():
+    despesas = [
+        {
+            "id": 1,
+            "date": "2026-12-22",
+            "description": "Almoço",
+            "amount": 2000
+        },
+        {
+            "id": 2,
+            "date": "2026-12-23",
+            "description": "Jantar",
+            "amount": 1050
+        }
+    ]
+    
+    despesa = buscar_despesa(despesas, 2)
+    assert despesa['id'] == 2
+    
+    
+
+def test_buscar_despesa_inexistente_encerra_com_codigo_1():
+    despesas = [
+        {
+            "id": 1,
+            "date": "2026-12-22",
+            "description": "Almoço",
+            "amount": 2000
+        },
+        {
+            "id": 2,
+            "date": "2026-12-23",
+            "description": "Jantar",
+            "amount": 1050
+        }
+    ]
+    with pytest.raises(SystemExit) as e:
+        despesa_inexistente_id = buscar_despesa(despesas, 7)
+    assert e.value.code == 1

@@ -44,6 +44,15 @@ def proximo_id(despesas: list) -> int:
     return max_id + 1
 
 
+def buscar_despesa(despesas: list, id_despesa: int) -> dict:
+    for despesa in despesas:
+        if despesa['id'] == id_despesa:
+            return despesa
+    
+    print(f"Erro: despesa {id_despesa} não encontrada.")
+    sys.exit(1)
+    
+
 def adicionar(descricao: str, valor: float, arquivo=ARQUIVO) -> int:
 
     if valor <= 0:
