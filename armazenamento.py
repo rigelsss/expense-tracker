@@ -3,7 +3,7 @@ from json.decoder import JSONDecodeError
 import sys
 
 ARQUIVO = 'despesas.json'
-CAMPOS_OBRIGATORIOS = ['id', 'date', 'description', 'amount']
+CAMPOS_OBRIGATORIOS = {'id': int, 'date': str, 'description': str, 'amount': (int, float)}
 
 
 def encerrar_formato_invalido(arquivo) -> None:
@@ -28,8 +28,11 @@ def carregar_despesas(arquivo=ARQUIVO):
         if not isinstance(despesa, dict):
             encerrar_formato_invalido(arquivo)
 
-        for campo in CAMPOS_OBRIGATORIOS:
+        for campo, tipo in CAMPOS_OBRIGATORIOS.items():
             if campo not in despesa:
+                encerrar_formato_invalido(arquivo)
+            
+            if not isinstance(despesa[campo], tipo):
                 encerrar_formato_invalido(arquivo)
                 
     return despesas 

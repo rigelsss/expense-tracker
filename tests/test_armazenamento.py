@@ -70,3 +70,20 @@ def test_item_que_nao_e_dicionario_encerra_com_codigo_1(tmp_path):
         carregar_despesas(arquivo_teste)
     
     assert e.value.code == 1
+    
+    
+def test_campo_com_tipo_errado_encerra_com_codigo_1(tmp_path):
+    arquivo_teste = tmp_path / "despesas_tipo_errado.json"
+    despesa_tipo_errado = [{
+        "id": 1,
+        "date": "2026-12-23",
+        "description": "Almoço",
+        "amount": "abc"
+    }]
+    
+    salvar_despesas(despesa_tipo_errado, arquivo_teste)
+    
+    with pytest.raises(SystemExit) as e:
+        carregar_despesas(arquivo_teste)
+        
+    assert e.value.code == 1
