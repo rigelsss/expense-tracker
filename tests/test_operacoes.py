@@ -3,7 +3,7 @@ from armazenamento import carregar_despesas
 from operacoes import adicionar, buscar_despesa, remover, atualizar
 from datetime import date
 import pytest
-from operacoes import centavos_para_reais, formatar_data, formatar_linha, montar_tabela, calcular_total, filtrar_por_mes, encurtar_descricao
+from operacoes import centavos_para_reais, formatar_data, formatar_linha, montar_tabela, calcular_total, filtrar_por_mes, encurtar_descricao, validar_valor
 
 hoje = date.today().isoformat()
 
@@ -271,3 +271,11 @@ def test_encurtar_descricao():
     assert encurtar_descricao("Almoço") == "Almoço"
     assert encurtar_descricao("12345678901234567890") == "12345678901234567890"
     assert encurtar_descricao("Presente de aniversário da minha mãe") == "Presente de anive..."
+    
+    
+def test_validar_valor_nan_encerra_com_codigo_1():
+    
+    with pytest.raises(SystemExit) as e:
+        validar_valor(float('nan'))
+    
+    assert e.value.code == 1

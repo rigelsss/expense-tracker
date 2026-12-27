@@ -1,6 +1,7 @@
 from armazenamento import ARQUIVO, carregar_despesas, salvar_despesas
 from datetime import date
 import sys
+import math
 
 
 def reais_para_centavos(valor: float) -> int:
@@ -60,6 +61,10 @@ def buscar_despesa(despesas: list, id_despesa: int) -> dict:
     
 
 def validar_valor(valor: float) -> None:
+    if not math.isfinite(valor):
+        print("Erro: o valor precisa ser um número válido.")
+        sys.exit(1)
+        
     centavos = reais_para_centavos(valor)
     if centavos <= 0:
         print("Erro: o valor precisa ser maior que zero.")

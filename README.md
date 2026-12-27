@@ -95,6 +95,7 @@ Sem despesas, o `list` mostra `Nenhuma despesa cadastrada.` e o `summary` mostra
 | Situação | Mensagem |
 |---|---|
 | valor zero, negativo ou menor que um centavo | `Erro: o valor precisa ser maior que zero.` |
+| valor que não é um número comum (`nan`, `inf`) | `Erro: o valor precisa ser um número válido.` |
 | descrição vazia | `Erro: a descrição não pode ficar vazia.` |
 | ID que não existe | `Erro: despesa 7 não encontrada.` |
 | `update` sem nada para alterar | `Erro: informe --description ou --amount.` |
