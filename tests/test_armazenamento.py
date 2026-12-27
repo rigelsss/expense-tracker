@@ -87,3 +87,20 @@ def test_campo_com_tipo_errado_encerra_com_codigo_1(tmp_path):
         carregar_despesas(arquivo_teste)
         
     assert e.value.code == 1
+    
+def test_data_fora_do_formato_encerra_com_codigo_1(tmp_path):
+    arquivo_teste = tmp_path / "despesas_data_invalida.json"
+    
+    despesa_data_invalida = [{
+        "id": 1,
+        "date": "ontem",
+        "description": "Almoço",
+        "amount": 2000
+    }]
+    
+    salvar_despesas(despesa_data_invalida, arquivo_teste)
+    
+    with pytest.raises(SystemExit) as e:
+        carregar_despesas(arquivo_teste)
+        
+    assert e.value.code == 1

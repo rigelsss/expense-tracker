@@ -1,6 +1,7 @@
 import json
 from json.decoder import JSONDecodeError
 import sys
+from datetime import datetime
 
 ARQUIVO = 'despesas.json'
 CAMPOS_OBRIGATORIOS = {'id': int, 'date': str, 'description': str, 'amount': (int, float)}
@@ -34,7 +35,12 @@ def carregar_despesas(arquivo=ARQUIVO):
             
             if not isinstance(despesa[campo], tipo):
                 encerrar_formato_invalido(arquivo)
-                
+        
+        try:
+            datetime.strptime(despesa['date'], '%Y-%m-%d')
+        except ValueError:
+            encerrar_formato_invalido(arquivo)
+
     return despesas 
 
 
