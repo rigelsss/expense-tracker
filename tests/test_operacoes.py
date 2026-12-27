@@ -3,7 +3,7 @@ from armazenamento import carregar_despesas
 from operacoes import adicionar, buscar_despesa, remover, atualizar
 from datetime import date
 import pytest
-from operacoes import centavos_para_reais, formatar_data, formatar_linha, montar_tabela, calcular_total, filtrar_por_mes
+from operacoes import centavos_para_reais, formatar_data, formatar_linha, montar_tabela, calcular_total, filtrar_por_mes, encurtar_descricao
 
 hoje = date.today().isoformat()
 
@@ -266,3 +266,8 @@ def test_atualizar_valor_menor_que_um_centavo_encerra_com_codigo_1(tmp_path):
     with pytest.raises(SystemExit) as e:
         atualizar(1, valor=0.001, arquivo=arquivo_teste)
     assert e.value.code == 1
+    
+def test_encurtar_descricao():
+    assert encurtar_descricao("Almoço") == "Almoço"
+    assert encurtar_descricao("12345678901234567890") == "12345678901234567890"
+    assert encurtar_descricao("Presente de aniversário da minha mãe") == "Presente de anive..."
