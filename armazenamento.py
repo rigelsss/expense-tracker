@@ -4,7 +4,7 @@ import sys
 from datetime import datetime
 
 ARQUIVO = 'despesas.json'
-CAMPOS_OBRIGATORIOS = {'id': int, 'date': str, 'description': str, 'amount': (int, float)}
+CAMPOS_OBRIGATORIOS = {'id': int, 'date': str, 'description': str, 'amount': int}
 
 
 def encerrar_formato_invalido(arquivo) -> None:
