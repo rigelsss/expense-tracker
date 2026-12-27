@@ -158,7 +158,7 @@ def test_buscar_despesa_inexistente_encerra_com_codigo_1():
         }
     ]
     with pytest.raises(SystemExit) as e:
-        despesa_inexistente_id = buscar_despesa(despesas, 7)
+        buscar_despesa(despesas, 7)
     assert e.value.code == 1
     
     

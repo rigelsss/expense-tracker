@@ -13,7 +13,7 @@ def main():
     subcomandos = parser.add_subparsers(dest='comando', required=True)
     
     add = subcomandos.add_parser('add')
-    show_list = subcomandos.add_parser('list')
+    subcomandos.add_parser('list')
     delete = subcomandos.add_parser('delete')
     update = subcomandos.add_parser('update')
     summary = subcomandos.add_parser('summary')
