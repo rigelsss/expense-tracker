@@ -1,7 +1,5 @@
 # Expense Tracker
 
-> Em desenvolvimento: este README descreve a versão final do projeto.
-
 Controle de despesas de linha de comando, feito em Python. Você registra, altera, apaga e lista despesas pelo terminal, e vê o total geral ou o de um mês. As despesas ficam salvas num arquivo JSON, então continuam lá entre uma execução e outra.
 
 ## Funcionalidades
@@ -96,7 +94,7 @@ Sem despesas, o `list` mostra `Nenhuma despesa cadastrada.` e o `summary` mostra
 
 | Situação | Mensagem |
 |---|---|
-| valor zero ou negativo | `Erro: o valor precisa ser maior que zero.` |
+| valor zero, negativo ou menor que um centavo | `Erro: o valor precisa ser maior que zero.` |
 | descrição vazia | `Erro: a descrição não pode ficar vazia.` |
 | ID que não existe | `Erro: despesa 7 não encontrada.` |
 | `update` sem nada para alterar | `Erro: informe --description ou --amount.` |
@@ -136,6 +134,7 @@ O `despesas.json` guarda uma lista de despesas, e cada despesa tem estes campos:
 
 - **Valores guardados em centavos.** Números de ponto flutuante não representam exatamente a maioria dos valores com centavos (`0.1 + 0.2` dá `0.30000000000000004`). Com inteiros, as somas são exatas; a conversão para reais acontece só na hora de mostrar.
 - **Datas em ISO 8601 no arquivo e em formato brasileiro na tela.** O arquivo usa um formato padrão que qualquer programa entende; a listagem mostra `dd/mm/aaaa`.
+- **Descrições longas são cortadas só na tabela.** Com mais de 20 caracteres, o `list` mostra os 17 primeiros e `...`, para manter as colunas alinhadas. O arquivo guarda o texto completo.
 - **Arquivo danificado interrompe o programa.** O programa mostra um erro e para, sem gravar nada, para que os dados possam ser recuperados à mão.
 
 ## Tecnologias
